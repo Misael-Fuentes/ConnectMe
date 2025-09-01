@@ -1,38 +1,29 @@
-import { Link } from "react-router-dom";
+// Dependências
+import { motion } from "framer-motion";
 import "../styles/SobreNos.css";
-import logoCoracao from "../assets/logo-coracao.png";
+import ButtonAbout from "../components/buttonAbout/ButtonAbout"
+import GalleryAbout from "../components/galleryAbout/GalleryAbout";
+import Header from "../components/header/Header";
 
-function SobreNos() {
+function AboutUs() {
     return (
         <main className="about">
-            {/* CABECALHO */}
-            <header className="about-header">
-                <div className="about-header__branding">
-                    <img src={logoCoracao} alt="logo de coração" className="about-header__logo"/>
-                </div>
-                <span className="about-header__company-name">Sobre Nós</span>
-            </header>
+            {/* COMPONENTE FUNCIONAL: CABECALHO */}
+            <Header bgImage={true}/>
 
             {/* SEÇÃO DE BENEFICIOS */}
-            <section className="about-benefits">
-                {/* GALERIA DE IMAGENS */}
-                <aside className="about-benefits__gallery">
-                    <div className="about-benefits__container">
-                        <div className="about-benefits__group-photo">
-                            <div className="about-benefits__photo1">
-                            </div>
-                            <div className="about-benefits__photo2">
-                            </div>
-                        </div>
-                        <div className="about-benefits__photo3">
-                        </div>
-                    </div>
-                    
-                </aside>
+            <motion.section
+            initial={{ opacity: 0, x: -100 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }} 
+            className="about-benefits">
+                {/* COMPONENTE FUNCIONAL: GALERIA DE IMAGENS */}
+                <GalleryAbout />
+                
                 {/* SEÇÃO DE CTA */}
-                <article className="about-benefits__CTA">
+                <div className="about-benefits__CTA">
                     <h2 className="about-benefits__title">
-                        Conecte, gerencie <br /> e faça sua rede de <br /> 
+                        Conecte, gerencie e faça sua rede de
                         contatos crescer
                     </h2>
 
@@ -64,16 +55,13 @@ function SobreNos() {
                                 Tenha uma visão completa de sua rede de contatos
                             </p>
                         </div>
-
                     </div>
-                    <div className="about-benefits__buttons">
-                        <Link to="/" className="about-benefits__button primary">Voltar</Link>
-                        <Link to="/contato" className="about-benefits__button secondary">Contato</Link>
-                    </div>
-                </article>
-            </section>
+                    {/* COMPONENTE FUNCIONAL: BOTÕES */}
+                    <ButtonAbout />
+                </div>
+            </motion.section>
         </main>
     )
 }
 
-export default SobreNos;
+export default AboutUs;

@@ -1,66 +1,66 @@
-import "../styles/Login.css";
-import logoCoracao from "../assets/logo-coracao.png";
-import logoTelefone from "../assets/logo-telefone.png";
-import logoEmail from "../assets/logo-email.png";
-import logoSenha from "../assets/logo-senha.png";
-
-// Custom hooks
+// Dependências
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthPages";
+import { motion } from "framer-motion";
+import "../styles/Login.css";
+import logoPhone from "/logo-telefone.png";
+import logoEmail from "../assets/logo-email.png";
+import logoPassword from "../assets/logo-senha.png";
+import Header from "../components/header/Header";
 
-function GerenciarUsuarios() {
+function ManageUsers() {
     // Estados
-    const [usuario, setUsuario] = useState({
+    const [user, setUser] = useState({
         email: "",
         password: ""
     });
 
-    const [erros, setErros] = useState("");
+    const [errors, setErrors] = useState("");
 
     // Função de erro
-    const mostrarErro = () => {
+    const showError = () => {
         setTimeout(() => {
-            setErros("");
+            setErrors("");
         }, 7000);
     }
     
     // Instância
     const navigate = useNavigate()
-    const { autenticado, login } = useAuth();
+    const { authenticated, login } = useAuth();
 
     // Callback => redirecionar usuários previamente autenticados
     useEffect(() => {
-        if(autenticado) {
+        if(authenticated) {
             navigate("/dashboard");
         }
-    }, [autenticado, navigate]);
+    }, [authenticated, navigate]);
 
     // Função mudanza no input
     const handleChange = (e) => {
-        setUsuario({...usuario, [e.target.name]: e.target.value});
-        setErros("");
+        setUser({...user, [e.target.name]: e.target.value});
+        setErrors("");
     };
 
     // Função enviar formulario & login (POST)
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setErros("");
-        mostrarErro();
+        setErrors("");
+        showError();
 
         try {
             const response = await fetch("http://localhost:3001/usuarios/login", {
                 method: "POST",
                 headers: {"Content-type": "application/json"},
-                body: JSON.stringify(usuario)
+                body: JSON.stringify(user)
             });
 
             const data = await response.json()
 
             if(!response.ok) {
-                return setErros(
-                    data.erros
-                        ? data.erros.map(err => err.msg).join(", ")
+                return setErrors(
+                    data.errors
+                        ? data.errors.map(err => err.msg).join(", ")
                         : "Erro desconhecido"
                 );
             }
@@ -72,24 +72,24 @@ function GerenciarUsuarios() {
             }
         } catch (e) {
             console.error("Email ou senha inválida:", e);
-            return setErros("Erro ao conectar ao servidor");
+            return setErrors("Erro ao conectar ao servidor");
         }
     };
 
     return (
-        <main className="login">
+        <motion.main 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        className="login">
             {/* CABEÇALHO */}
-            <header className="login-header">
-                <div className="login-header__branding">
-                    <img src={logoCoracao} alt="logo de coração" className="login-header__logo"/>
-                </div>
-                <span className="login-header__company-name">Contato</span>
-            </header>
+            <Header />
+
             {/* FORMULARIO */}
             <div className="login__content-form">
                     <div className="login__background-form">
                         <div className="login__text-form">
-                            <img src={logoTelefone} alt="logo de telefone" className="login__logo"/>
+                            <img src={logoPhone} alt="logo de telefone" className="login__logo"/>
                             <span className="login__name-form">ConnectMe</span>
                             <p className="login__description-form">
                                 Faça login e continue criando conexões para seu futuro
@@ -102,7 +102,7 @@ function GerenciarUsuarios() {
                                 <img src={logoEmail} alt="logo de imagen" className="login__logo-form"/>
                                 <input type="email" 
                                 name="email" 
-                                value={usuario.email} 
+                                value={user.email} 
                                 onChange={handleChange}
                                 placeholder="Email"
                                 className="login__input"
@@ -111,10 +111,10 @@ function GerenciarUsuarios() {
 
                             {/* INPUT: SENHA */}
                             <div className="login__content-input">
-                                <img src={logoSenha} alt="logo de senha" className="login__logo-form"/>
+                                <img src={logoPassword} alt="logo de senha" className="login__logo-form"/>
                                 <input type="password"
                                 name="password" 
-                                value={usuario.password} 
+                                value={user.password} 
                                 onChange={handleChange}
                                 placeholder="Senha"
                                 className="login__input"
@@ -123,16 +123,16 @@ function GerenciarUsuarios() {
 
                             <div className="login__action-form">
                                 <button type="submit" className="login__button-form">Entrar</button>
-                                {erros 
-                                    ? <p className="login__erro">{erros}</p> 
+                                {errors 
+                                    ? <p className="login__erro">{errors}</p> 
                                     : <p className="login__link">¿Não tem conta? <Link to="/">Crie uma</Link></p>
                                 }
                             </div>   
                         </form>
                     </div>
                 </div>
-        </main>
+        </motion.main>
     )
 }
 
-export default GerenciarUsuarios;
+export default ManageUsers;

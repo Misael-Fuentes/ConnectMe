@@ -1,15 +1,15 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "../context/AuthPages.jsx";
-import Home from "../pages/Home.jsx";
-import SobreNos from "../pages/SobreNos.jsx";
-import Contato from "../pages/Contato.jsx";
-import Login from "../pages/Login.jsx";
-import Dashboard from "../pages/Dashboard.jsx";
+import RegisterUser from "../pages/Home.jsx";
+import AboutUs from "../pages/SobreNos.jsx";
+import Contact from "../pages/Contato.jsx";
+import ManageUsers from "../pages/Login.jsx";
+import ManageContacts from "../pages/Dashboard.jsx";
 
-function RutaProtegida({children}) {
-    const { autenticado } = useAuth();
+function ProtectedRoute({children}) {
+    const { authenticated } = useAuth();
 
-    if(!autenticado) {
+    if(!authenticated) {
         return <Navigate to="/" replace />
     }
 
@@ -20,14 +20,14 @@ function AppRoutes() {
     return (
         <AuthProvider>
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/sobrenos" element={<SobreNos/>} />
-                <Route path="/contato" element={<Contato />} /> 
-                <Route path="/login" element={<Login />} />
+                <Route path="/" element={<RegisterUser />} />
+                <Route path="/sobrenos" element={<AboutUs />} />
+                <Route path="/contato" element={<Contact />} /> 
+                <Route path="/login" element={<ManageUsers />} />
                 <Route path="/dashboard" element={
-                    <RutaProtegida>
-                        <Dashboard />
-                    </RutaProtegida>
+                    <ProtectedRoute>
+                        <ManageContacts />
+                    </ProtectedRoute>
                 }/>
                 <Route path="/*" element={<Navigate to="/" />} />
             </Routes>

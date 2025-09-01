@@ -1,17 +1,17 @@
 // Banco de dados
-import database from "../config/database.js";
+import dataBase from "../config/dataBase.js";
 
 // Cadastrar contato (POST)
-const cadastroContato = (req, res) => {
+const contactRegistration = (req, res) => {
     const { nome, email, telefone, observacao } = req.body;
 
     const usuario_id = req.usuario.id;
     const query = "INSERT INTO contatos (nome, email, telefone, observacao, usuario_id) VALUES (?, ?, ?, ?, ?)";
 
-    database.query(query, [nome, email, telefone, observacao, usuario_id], (err, result) => {
+    dataBase.query(query, [nome, email, telefone, observacao, usuario_id], (err, result) => {
         if(err) {
             console.error("Erro ao cadastrar contato:", err);
-            return res.status(500).json({erros: [{msg: "Erro no banco de dados"}] 
+            return res.status(500).json({errors: [{msg: "Erro no banco de dados"}] 
             });
         }
 
@@ -27,15 +27,15 @@ const cadastroContato = (req, res) => {
 };
 
 // Mostrar todos os contatos (GET)
-const mostrarContatos = (req, res) => {
+const showContacts = (req, res) => {
 
     const usuario_id = req.usuario.id;
     const query = "SELECT * FROM contatos WHERE usuario_id = ?";
 
-    database.query(query, [usuario_id], (err, result) => {
+    dataBase.query(query, [usuario_id], (err, result) => {
         if(err) {
             console.error("Erro ao mostrar contatos:", err);
-            return res.status(500).json({erros: [{msg: "Erro no banco de dados"}]
+            return res.status(500).json({errors: [{msg: "Erro no banco de dados"}]
             });
         }
 
@@ -43,46 +43,46 @@ const mostrarContatos = (req, res) => {
     });
 };
 
-// Editar contacto (PATCH)
-const editarContato = (req, res) => {
+// Editar contato (PATCH)
+const editContact = (req, res) => {
     const { id } = req.params;
     const { nome, email, telefone, observacao } = req.body;
 
-    const campos = [];
-    const valores = [];
+    const fields = [];
+    const values = [];
 
     if(nome) {
-        campos.push("nome = ?");
-        valores.push(nome);
+        fields.push("nome = ?");
+        values.push(nome);
     }
 
     if(email) {
-        campos.push("email = ?");
-        valores.push(email);
+        fields.push("email = ?");
+        values.push(email);
     }
 
     if(telefone) {
-        campos.push("telefone = ?");
-        valores.push(telefone);
+        fields.push("telefone = ?");
+        values.push(telefone);
     }
 
     if(observacao) {
-        campos.push("observacao = ?");
-        valores.push(observacao);
+        fields.push("observacao = ?");
+        values.push(observacao);
     }
 
-    if(valores.length === 0) {
+    if(values.length === 0) {
         return res.status(400).json({mensagem: "É necessário alterar ao menos um campo para editar o contato"});
     }
 
     const usuario_id = req.usuario.id;
     const query = `UPDATE contatos SET ${campos.join(", ")} WHERE id = ? AND usuario_id = ?`;
-    valores.push(id, usuario_id);
+    values.push(id, usuario_id);
     
-    database.query(query, valores, (err, result) => {
+    dataBase.query(query, values, (err, result) => {
         if(err) {
             console.error("Erro ao editar contato:", err);
-            return res.status(500).json({erros: [{msg: "Erro no banco de dados"}]
+            return res.status(500).json({errors: [{msg: "Erro no banco de dados"}]
             });
         }
 
@@ -94,18 +94,18 @@ const editarContato = (req, res) => {
     });
 };
 
-// Reemplazar contato (PUT)
-const reemplazarContato = (req, res) => {
+// Substituir contato (PUT)
+const replaceContact = (req, res) => {
     const { id } = req.params;
     const { nome, email, telefone, observacao } = req.body;
 
     const usuario_id = req.usuario.id;
     const query = "UPDATE contatos SET nome = ?, email = ?, telefone = ?, observacao = ? WHERE id = ? AND usuario_id = ?";
 
-    database.query(query, [nome, email, telefone, observacao, id, usuario_id], (err, result) => {
+    dataBase.query(query, [nome, email, telefone, observacao, id, usuario_id], (err, result) => {
         if(err) {
             console.error("Erro ao substituir contato:", err);
-            return res.status(500).json({erros: [{msg: "Erro no banco de dados"}]
+            return res.status(500).json({errors: [{msg: "Erro no banco de dados"}]
             });
         }
 
@@ -113,21 +113,21 @@ const reemplazarContato = (req, res) => {
             return res.status(404).json({mensagem: "Contato não encontrado ou não pertence ao usuário."});
         }
 
-        res.status(200).json({mensagem: "Contato reemplazado com sucesso"});
+        res.status(200).json({mensagem: "Contato substituido com sucesso"});
     });
 };
 
 // Deletar contato (DELETE)
-const deletarContato = (req, res) => {
+const deleteContact = (req, res) => {
     const { id } = req.params;
     
     const usuario_id = req.usuario.id;
     const query = "DELETE FROM contatos WHERE id = ? AND usuario_id = ?";
 
-    database.query(query, [id, usuario_id], (err, result) => {
+    dataBase.query(query, [id, usuario_id], (err, result) => {
         if(err) {
             console.error("Erro ao deletar contato:", err);
-            return res.status(500).json({erros: [{msg: "Erro no banco de dados"}] 
+            return res.status(500).json({errors: [{msg: "Erro no banco de dados"}] 
             });
         }
 
@@ -141,9 +141,9 @@ const deletarContato = (req, res) => {
 
 // Exportar funções
 export {
-    cadastroContato,
-    mostrarContatos,
-    editarContato,
-    reemplazarContato,
-    deletarContato
+    contactRegistration,
+    showContacts,
+    editContact,
+    replaceContact,
+    deleteContact
 };

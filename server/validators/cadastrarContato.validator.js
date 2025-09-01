@@ -1,15 +1,14 @@
-// Bibliotecas
+// Dependências
 import { body } from "express-validator";
 
 // Função de validação dos dados do contato
-function validarCadastrarContato() {
+function validateContactRegistration() {
     return [
         // Validação do campo "nome" (nome do contato)
         body('nome')
             .notEmpty().withMessage('O nome é obrigatório')
             .trim()
             .isLength({ min: 2 }).withMessage('O nome deve ter pelo menos 2 caracteres')
-            .matches(/^[A-Za-zÀ-ÿ\s]+$/).withMessage('O nome deve conter apenas letras e espaços')
             .escape(),
 
         // Validação do campo "email"
@@ -34,5 +33,5 @@ function validarCadastrarContato() {
     ]
 };
 
-// Exporta a função para ser usada como middleware
-export default validarCadastrarContato;
+// Exportar função
+export default validateContactRegistration;

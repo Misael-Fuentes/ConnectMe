@@ -1,49 +1,49 @@
-// Bibliotecas
+// Dependências
 import express from "express";
 import { validationResult } from "express-validator";
 
 // Validadores
-import validarCadastrarContato from "../validators/cadastrarContato.validator.js";
-import validarEditarContato from "../validators/editarContato.validator.js";
-import validarReemplazarContato from "../validators/reemplazarContato.validator.js";
-import validarDeletarContato from "../validators/deletarContato.validator.js";
+import validateContactRegistration from "../validators/cadastrarContato.validator.js";
+import validateEditContact from "../validators/editarContato.validator.js";
+import validateReplaceContact from "../validators/reemplazarContato.validator.js";
+import validateDeleteContact from "../validators/deletarContato.validator.js";
 
 // Controladores
 import {
-    cadastroContato,
-    mostrarContatos,
-    editarContato,
-    reemplazarContato,
-    deletarContato
+    contactRegistration,
+    showContacts,
+    editContact,
+    replaceContact,
+    deleteContact
 } from "../controllers/contatos.controller.js";
 
 // Instancia
-const contatosRoutes = express.Router();
+const contactRoutes = express.Router();
 
 // Middleware 
-const validarCampos = (req, res, next) => {
-    const errores = validationResult(req);
-    if(!errores.isEmpty()) {
-        return res.status(400).json({erros: errores.array()});
+const validateFields = (req, res, next) => {
+    const errors = validationResult(req);
+    if(!errors.isEmpty()) {
+        return res.status(400).json({errors: errors.array()});
     }
 
     next();
 };
 
 // Cadastrar contato
-contatosRoutes.post("/", validarCadastrarContato(), validarCampos, cadastroContato);
+contactRoutes.post("/", validateContactRegistration(), validateFields, contactRegistration);
 
 // Mostrar contato
-contatosRoutes.get("/", mostrarContatos);
+contactRoutes.get("/", showContacts);
 
 // Editar contato
-contatosRoutes.patch("/:id", validarEditarContato(), validarCampos, editarContato);
+contactRoutes.patch("/:id", validateEditContact(), validateFields, editContact);
 
 // Reemplazar contato
-contatosRoutes.put("/:id", validarReemplazarContato(), validarCampos, reemplazarContato);
+contactRoutes.put("/:id", validateReplaceContact(), validateFields, replaceContact);
 
 // Deletar contato
-contatosRoutes.delete("/:id", validarDeletarContato(), validarCampos, deletarContato);
+contactRoutes.delete("/:id", validateDeleteContact(), validateFields, deleteContact);
 
 // Exportar rotas
-export default contatosRoutes;
+export default contactRoutes;

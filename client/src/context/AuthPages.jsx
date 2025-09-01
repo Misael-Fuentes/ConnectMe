@@ -1,15 +1,18 @@
+// Dependências
 import { createContext, useContext, useState } from "react";
 
+// Criar contexto
 const AuthContext = createContext();
 
+// Provider
 function AuthProvider({children}) {
-    const [autenticado, setAutenticado] = useState(false);
+    const [authenticated, setAuthenticated] = useState(false);
 
-    const login = () => setAutenticado(true);
-    const logout = () => setAutenticado(false);
+    const login = () => setAuthenticated(true);
+    const logout = () => setAuthenticated(false);
 
     return (
-        <AuthContext.Provider value={{ autenticado, login, logout }}>
+        <AuthContext.Provider value={{ authenticated, login, logout }}>
             {children}
         </AuthContext.Provider>
     )

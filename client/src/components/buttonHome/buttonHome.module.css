@@ -1,0 +1,37 @@
+.actions {
+   display: flex;
+   gap: 1rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+    width: 8rem;
+    padding: .7rem 0;
+    border-radius: 40px;
+    border: none;
+    font-size: 1rem;
+    transition: background-color 0.1s ease 0.1s;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+}
+
+.btnPrimary {
+    background-color: #25a856;
+    color: var(--color-text-base);
+}
+
+.btnPrimary:hover {
+    background-color: #0dce54;
+}
+
+.btnSecondary {
+    background-color: transparent;
+    border: 1px solid gray;
+    color: #ffffff;
+}
+
+.btnSecondary:hover {
+    background-color: #d8d8d85b;
+}

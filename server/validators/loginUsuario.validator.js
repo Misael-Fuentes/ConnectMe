@@ -1,8 +1,8 @@
-// Bibliotecas
+// Dependências
 import { body } from "express-validator";
 
 // Função de validação dos dados do usuário
-function validarLoginUsuario() {
+function validateUserLogin() {
     return [
        // Validação do campo "email"
         body('email')
@@ -15,12 +15,8 @@ function validarLoginUsuario() {
         body('password')
             .notEmpty().withMessage('A senha é obrigatória')
             .isLength({ min: 6 }).withMessage('A senha deve ter pelo menos 6 caracteres')
-            .matches(/[A-Z]/).withMessage('A senha deve conter pelo menos uma letra maiúscula')
-            .matches(/[a-z]/).withMessage('A senha deve conter pelo menos uma letra minúscula')
-            .matches(/[0-9]/).withMessage('A senha deve conter pelo menos um número')
-            .matches(/[@$!%*?&#]/).withMessage('A senha deve conter pelo menos um símbolo especial')
     ]
 }
 
-// Exporta a função para ser usada como middleware
-export default validarLoginUsuario;
+// Exporta função
+export default validateUserLogin;

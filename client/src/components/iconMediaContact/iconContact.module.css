@@ -1,0 +1,14 @@
+.containerLink {
+    display: flex;
+    gap: .7rem;
+}
+
+.socialIcon {
+    height: 30px;
+    color: #7e7e7e;
+    transition: color 0.1s ease;
+}
+
+.socialIcon:hover {
+    color: #696969;
+}

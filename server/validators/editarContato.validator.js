@@ -1,12 +1,12 @@
-// Bibliotecas
+// Dependências
 import { body, param } from "express-validator";
 
 // Função de validação dos dados do contato
-function validarEditarContato() {
+function validateEditContact() {
     return [
         // Validação de campo "id"
         param("id")
-            .isInt({ gt: 0 }).withMessage("El ID debe ser un número entero positivo mayor a 0")
+            .isInt({ gt: 0 }).withMessage("O ID deve ser um número inteiro positivo maior que 0")
             .toInt(),
 
         // Validação do campo "nome" (nome do contato)
@@ -14,7 +14,6 @@ function validarEditarContato() {
             .optional({ checkFalsy: true })
             .trim()
             .isLength({ min: 2 }).withMessage('O nome deve ter pelo menos 2 caracteres')
-            .matches(/^[A-Za-zÀ-ÿ\s]+$/).withMessage('O nome deve conter apenas letras e espaços')
             .escape(),
 
         // Validação do campo "email"
@@ -39,5 +38,5 @@ function validarEditarContato() {
     ]
 };
 
-// Exporta a função para ser usada como middleware
-export default validarEditarContato;
+// Exportar função
+export default validateEditContact;

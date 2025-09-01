@@ -1,35 +1,35 @@
-// Bibliotecas
+// Dependências
 import express from "express";
 import { validationResult } from "express-validator";
 
 // Validadores
-import validarLoginUsuario from "../validators/loginUsuario.validator.js";
-import validarCadastrarUsuario from "../validators/cadastrarUsuario.validator.js";
+import validateUserLogin from "../validators/loginUsuario.validator.js";
+import validateRegisterUser from "../validators/cadastrarUsuario.validator.js";
 
 // Controladores
 import {
-    cadastroUsuario,
-    loginUsuario
+    userRegistration,
+    userLogin
 } from "../controllers/usuarios.controller.js";
 
 // Instancia
-const usuariosRoutes = express.Router();
+const usersRoutes = express.Router();
 
 // Middleware 
-const validarCampos = (req, res, next) => {
-    const errores = validationResult(req);
-    if(!errores.isEmpty()) {
-        return res.status(400).json({erros: errores.array()});
+const validateFields = (req, res, next) => {
+    const errors = validationResult(req);
+    if(!errors.isEmpty()) {
+        return res.status(400).json({errors: errors.array()});
     }
 
     next();
 };
 
 // Login usuario
-usuariosRoutes.post("/login", validarLoginUsuario(), validarCampos, loginUsuario);
+usersRoutes.post("/login", validateUserLogin(), validateFields, userLogin);
 
 // Cadastrar usuario
-usuariosRoutes.post("/register", validarCadastrarUsuario(), validarCampos, cadastroUsuario);
+usersRoutes.post("/register", validateRegisterUser(), validateFields, userRegistration);
 
 // Exportar rotas
-export default usuariosRoutes;
+export default usersRoutes;

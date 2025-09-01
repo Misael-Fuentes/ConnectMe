@@ -1,22 +1,23 @@
+// Dependências
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
-import database from "../config/database.js";
+import dataBase from "../config/dataBase.js";
 
-// Variaveis de ambiente & senha
+// Variaveis de ambiente
 dotenv.config();
 
-// Cadastrar usuario
-const cadastroUsuario = (req, res) => {
+// Cadastrar usuário
+const userRegistration = (req, res) => {
     const { nome, email, password } = req.body;
 
-    const senhaHasheada = bcrypt.hashSync(password, 10);
+    const hashedPassword = bcrypt.hashSync(password, 10);
     const query = "INSERT INTO usuarios (nome, email, password_hash) VALUES (?, ?, ?)";
     
-    database.query(query, [nome, email, senhaHasheada], (err, result) => {
+    dataBase.query(query, [nome, email, hashedPassword], (err, result) => {
         if(err) {
             console.error("Erro ao cadastrar usuario:", err);
-            return res.status(500).json({erros: [{msg: "Erro no banco de dados"}] 
+            return res.status(500).json({errors: [{msg: "Erro no banco de dados"}] 
             });
         }
 
@@ -24,34 +25,34 @@ const cadastroUsuario = (req, res) => {
     });
 };
 
-// Login de usuario
-const loginUsuario = (req, res) => {
+// Login de usuário
+const userLogin = (req, res) => {
     const { email, password } = req.body;
 
-    const senha_privada = process.env.SENHA;
+    const private_password = process.env.PASSWORD;
     const query = "SELECT * FROM usuarios WHERE email = ?";
 
-    database.query(query, [email], (err, result) => {
+    dataBase.query(query, [email], (err, result) => {
         if(err) {
             console.error("Erro ao fazer login:", err);
-            return res.status(500).json({erros: [{msg: "Erro no banco de dados"}]
+            return res.status(500).json({errors: [{msg: "Erro no banco de dados"}]
             });
         }
 
         if(result.length === 0) {
-            return res.status(401).json({erros: [{msg: "Credenciais inválidas"}]
+            return res.status(401).json({errors: [{msg: "Credenciais inválidas"}]
             });
         }
 
-        const usuario = result[0];
-        const senhaValidada = bcrypt.compareSync(password, usuario.password_hash);
+        const user = result[0];
+        const validatedPassword = bcrypt.compareSync(password, user.password_hash);
 
-        if(!senhaValidada) {
-            return res.status(401).json({erros: [{msg: "Credenciais inválidas"}]
+        if(!validatedPassword) {
+            return res.status(401).json({errors: [{msg: "Credenciais inválidas"}]
             });
         }
         
-        const token = jwt.sign({id: usuario.id, email: usuario.email}, senha_privada, {expiresIn: "1h"});
+        const token = jwt.sign({id: user.id, email: user.email}, private_password, {expiresIn: "1h"});
 
         res.status(200).json({mensagem: "Login com sucesso", token});
     });
@@ -59,7 +60,7 @@ const loginUsuario = (req, res) => {
 
 // Exportar funções
 export {
-    cadastroUsuario,
-    loginUsuario
+    userRegistration,
+    userLogin
 };
 

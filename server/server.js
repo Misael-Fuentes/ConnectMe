@@ -1,19 +1,19 @@
-// Bibliotecas & base de dados
+// Dependências
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import database from "./config/database.js";
+import dataBase from "./config/dataBase.js";
 
 // Variaveis de ambiente & instância do app
 dotenv.config();
 const app = express();
 
 // Rotas
-import contatosRoutes from "./routes/contatos.routes.js"
-import usuariosRoutes from "./routes/usuarios.routes.js";
+import contactRoutes from "./routes/contatos.routes.js"
+import usersRoutes from "./routes/usuarios.routes.js";
 
 // Validar token
-import autenticarToken from "./middlewares/autenticarToken.js";
+import authenticateToken from "./middlewares/autenticarToken.js";
 
 // Porta
 const PORT = process.env.PORT || 3001;
@@ -23,8 +23,8 @@ app.use(cors());
 app.use(express.json());
 
 // Usar as rotas
-app.use("/contatos", autenticarToken, contatosRoutes);
-app.use("/usuarios", usuariosRoutes);
+app.use("/contatos", authenticateToken, contactRoutes);
+app.use("/usuarios", usersRoutes);
 
 // Servidor
 app.listen(PORT, () => {

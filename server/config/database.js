@@ -1,4 +1,4 @@
-// Bibliotecas
+// Dependências
 import mysql from "mysql2";
 import dotenv from "dotenv";
 
@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 // Conexão com o banco de dados
-const database = mysql.createConnection({
+const dataBase = mysql.createConnection({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASS,
@@ -14,7 +14,7 @@ const database = mysql.createConnection({
 });
 
 // Verificar conexão com o banco de dados
-database.connect((error) => {
+dataBase.connect((error) => {
     if(error) {
         console.error("Erro ao conectar ao banco de dados:", error);
         return;
@@ -25,7 +25,7 @@ database.connect((error) => {
 
 // Fechar conexão ao encerrar o processo
 process.on("SIGINT", () => {
-    database.end((err) => {
+    dataBase.end((err) => {
         if(err) {
             console.error("Erro ao encerrar a conexão com o banco de dados:", err);
         } else {
@@ -37,4 +37,4 @@ process.on("SIGINT", () => {
 });
 
 // Exporta conexão com o banco de dados
-export default database;
+export default dataBase;
