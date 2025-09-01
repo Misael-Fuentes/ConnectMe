@@ -53,7 +53,7 @@ ConnectMe/
 
 ```bash
 git clone https://github.com/Misael-Fuentes/ConnectMe.git
-cd connectme
+cd ConnectMe
 ```
 
 ### 2️⃣ Configurar o banco de dados
